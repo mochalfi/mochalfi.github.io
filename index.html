@@ -1,192 +1,645 @@
-<!doctype html>
-<html lang="en">
-
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-  <!-- Required meta tags -->
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
-
-  <title>Mocha's Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raka.tech — Product & UI/UX Designer</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        ink: '#0F172A',
+                        muted: '#64748B',
+                        canvas: '#FAFAFA',
+                        surface: '#FFFFFF',
+                        accent: '#2563EB',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAFAFA;
+            color: #0F172A;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Subtle dot grid background for hero */
+        .bg-dot-pattern {
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* Modal animation */
+        .modal-enter {
+            opacity: 0;
+            transform: scale(0.96) translateY(8px);
+        }
+        .modal-enter-active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        /* Toast animation */
+        #toast {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+    </style>
 </head>
+<body class="selection:bg-blue-600 selection:text-white">
 
-<body id="home">
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-light shadow-sm fixed-top" style="background-color:#58d68d">
-    <div class="container">
-      <a class="navbar-brand" href="#">Mocha</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="#home">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#about">About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#projects">Projects</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#contact">Contact</a>
-          </li>
-          <!--<li class="nav-item">
-            <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Contact</a>
-          </li>-->
-        </ul>
-      </div>
+    <!-- Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200/70">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="font-display font-bold text-lg tracking-tight text-ink flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span>
+                Raka<span class="text-slate-400 font-medium">.tech</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                <a href="#work" class="hover:text-ink transition-colors">Work</a>
+                <a href="#process" class="hover:text-ink transition-colors">Process</a>
+                <a href="#about" class="hover:text-ink transition-colors">About</a>
+                <a href="#contact" class="hover:text-ink transition-colors">Contact</a>
+            </nav>
+
+            <!-- CTA & Mobile Menu Toggle -->
+            <div class="flex items-center gap-3">
+                <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-ink rounded-full hover:bg-slate-800 transition-colors shadow-sm">
+                    Let's Talk
+                </a>
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-5 py-4 space-y-3 shadow-lg">
+            <a href="#work" class="block text-sm font-medium text-slate-700 py-1.5 hover:text-ink">Work</a>
+            <a href="#process" class="block text-sm font-medium text-slate-700 py-1.5 hover:text-ink">Process</a>
+            <a href="#about" class="block text-sm font-medium text-slate-700 py-1.5 hover:text-ink">About</a>
+            <a href="#contact" class="block text-sm font-medium text-slate-700 py-1.5 hover:text-ink">Contact</a>
+            <a href="#contact" class="block w-full text-center mt-2 px-4 py-2.5 text-sm font-medium text-white bg-ink rounded-full">Let's Talk</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden">
+            <!-- Subtle Background Texture -->
+            <div class="absolute inset-0 bg-dot-pattern opacity-40 pointer-events-none"></div>
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-b from-blue-100/50 to-transparent rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="max-w-3xl">
+                    <!-- Availability Badge -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/80 shadow-sm text-xs font-medium text-slate-700 mb-6">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        Available for Q1 2027 projects
+                    </div>
+
+                    <!-- Main Headline -->
+                    <h1 class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-ink leading-[1.1] mb-6">
+                        Designing calm, intuitive digital products.
+                    </h1>
+
+                    <!-- Subheadline -->
+                    <p class="text-lg sm:text-xl text-slate-600 leading-relaxed mb-9 max-w-2xl">
+                        I'm <strong class="font-semibold text-ink">Raka Pratama</strong>, a UI/UX Designer based in Jakarta specializing in <span class="text-ink font-medium">user research</span>, <span class="text-ink font-medium">interaction design</span>, and scalable <span class="text-ink font-medium">design systems</span>.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-14">
+                        <a href="#work" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-ink rounded-full hover:bg-slate-800 transition-all shadow-sm hover:shadow-md">
+                            View Selected Work
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                            </svg>
+                        </a>
+                        <button onclick="copyEmail()" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-ink bg-white border border-slate-200 rounded-full hover:border-slate-300 hover:bg-slate-50 transition-all shadow-sm">
+                            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                            Copy Email
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Metrics Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl">
+                    <div class="bg-white/90 backdrop-blur border border-slate-200/80 rounded-2xl p-5 shadow-sm">
+                        <div class="font-display text-2xl sm:text-3xl font-bold text-ink">4+ Years</div>
+                        <div class="text-sm text-slate-500 mt-1">Product & UI/UX Experience</div>
+                    </div>
+                    <div class="bg-white/90 backdrop-blur border border-slate-200/80 rounded-2xl p-5 shadow-sm">
+                        <div class="font-display text-2xl sm:text-3xl font-bold text-ink">20+ Shipped</div>
+                        <div class="text-sm text-slate-500 mt-1">Mobile & Web Applications</div>
+                    </div>
+                    <div class="bg-white/90 backdrop-blur border border-slate-200/80 rounded-2xl p-5 shadow-sm">
+                        <div class="font-display text-2xl sm:text-3xl font-bold text-ink">Fintech & EV</div>
+                        <div class="text-sm text-slate-500 mt-1">Core Domain Focus</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Selected Work Section -->
+        <section id="work" class="py-20 sm:py-24 bg-white border-t border-slate-200/70">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-widest text-blue-600 mb-2">Portfolio</p>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink">Selected Work</h2>
+                    </div>
+                    <p class="text-sm text-slate-500 max-w-md">
+                        A curated selection of product design case studies. Click any project card to read the summary.
+                    </p>
+                </div>
+
+                <!-- 2-Column Project Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- Project 1: E-Money Card Binding Redesign -->
+                    <article onclick="openProjectModal('emoney')" class="group cursor-pointer bg-slate-50 border border-slate-200/80 rounded-3xl p-4 sm:p-5 transition-all duration-300 hover:shadow-xl hover:shadow-slate-200/60 hover:-translate-y-1">
+                        <!-- CSS/HTML UI Mockup Thumbnail -->
+                        <div class="aspect-[16/10] w-full rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 p-6 flex items-center justify-center overflow-hidden relative mb-5">
+                            <div class="absolute -right-8 -top-8 w-36 h-36 bg-blue-500/20 rounded-full blur-2xl"></div>
+                            <!-- Mock Card -->
+                            <div class="w-full max-w-[260px] bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 text-white shadow-2xl transform group-hover:scale-105 transition-transform duration-300">
+                                <div class="flex justify-between items-center mb-6">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-6 h-4 rounded bg-amber-300/90"></div>
+                                        <span class="text-[11px] font-medium text-white/80 tracking-wider">NFC READY</span>
+                                    </div>
+                                    <span class="text-xs font-display font-bold tracking-tight">NusaPay</span>
+                                </div>
+                                <div class="text-sm font-mono tracking-widest text-white/90 mb-4">•••• •••• •••• 4829</div>
+                                <div class="flex justify-between items-end">
+                                    <div>
+                                        <div class="text-[9px] text-white/60 uppercase">Balance</div>
+                                        <div class="text-sm font-semibold">Rp 245.000</div>
+                                    </div>
+                                    <div class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-[10px] font-medium text-emerald-300">
+                                        Linked
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Meta -->
+                        <div class="px-1 pb-1">
+                            <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Fintech</span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Mobile App</span>
+                                </div>
+                                <span>2026</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-ink group-hover:text-blue-600 transition-colors mb-1.5">
+                                E-Money Card Binding Redesign
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Streamlining physical NFC card linking and instant balance top-ups to reduce onboarding drop-off by 38%.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: EV Charging Queue App -->
+                    <article onclick="openProjectModal('evcharging')" class="group cursor-pointer bg-slate-50 border border-slate-200/80 rounded-3xl p-4 sm:p-5 transition-all duration-300 hover:shadow-xl hover:shadow-slate-200/60 hover:-translate-y-1">
+                        <!-- CSS/HTML UI Mockup Thumbnail -->
+                        <div class="aspect-[16/10] w-full rounded-2xl bg-gradient-to-br from-emerald-50 via-teal-50 to-slate-100 border border-emerald-100/80 p-6 flex items-center justify-center overflow-hidden relative mb-5">
+                            <div class="w-full max-w-[270px] bg-white rounded-2xl shadow-lg border border-slate-200/80 p-4 transform group-hover:scale-105 transition-transform duration-300">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div>
+                                        <div class="text-[10px] text-slate-400 font-medium uppercase">SPKLU Sudirman</div>
+                                        <div class="text-xs font-bold text-ink">DC Fast Charger • 60kW</div>
+                                    </div>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                </div>
+                                <!-- Progress Bar -->
+                                <div class="bg-slate-100 rounded-xl p-3 mb-3">
+                                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                        <span class="text-emerald-700">78% Charged</span>
+                                        <span class="text-slate-500">~12 min left</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                        <div class="h-full w-[78%] bg-emerald-500 rounded-full"></div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center text-[11px] text-slate-500">
+                                    <span>Queue Position: <strong class="text-ink">#1 Active</strong></span>
+                                    <span class="text-emerald-600 font-semibold">Rp 42.500</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Meta -->
+                        <div class="px-1 pb-1">
+                            <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Mobility</span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 font-medium text-slate-700">UX Research</span>
+                                </div>
+                                <span>2026</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-ink group-hover:text-blue-600 transition-colors mb-1.5">
+                                EV Charging Queue App
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Real-time station reservation and smart queue notifications for electric vehicle drivers in urban hubs.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Personal Finance Dashboard -->
+                    <article onclick="openProjectModal('finance')" class="group cursor-pointer bg-slate-50 border border-slate-200/80 rounded-3xl p-4 sm:p-5 transition-all duration-300 hover:shadow-xl hover:shadow-slate-200/60 hover:-translate-y-1">
+                        <!-- CSS/HTML UI Mockup Thumbnail -->
+                        <div class="aspect-[16/10] w-full rounded-2xl bg-gradient-to-br from-blue-50 via-indigo-50 to-slate-100 border border-blue-100/80 p-6 flex items-center justify-center overflow-hidden relative mb-5">
+                            <div class="w-full max-w-[290px] bg-white rounded-2xl shadow-lg border border-slate-200/80 p-4 transform group-hover:scale-105 transition-transform duration-300">
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-[11px] font-semibold text-slate-400">Monthly Cashflow</span>
+                                    <span class="text-[10px] font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">+14.2%</span>
+                                </div>
+                                <div class="text-lg font-display font-bold text-ink mb-4">Rp 18.450.000</div>
+                                <!-- Mini Bar Chart -->
+                                <div class="flex items-end gap-2 h-16 px-1">
+                                    <div class="flex-1 bg-slate-100 rounded-t-md h-[45%]"></div>
+                                    <div class="flex-1 bg-slate-100 rounded-t-md h-[65%]"></div>
+                                    <div class="flex-1 bg-blue-200 rounded-t-md h-[55%]"></div>
+                                    <div class="flex-1 bg-slate-100 rounded-t-md h-[75%]"></div>
+                                    <div class="flex-1 bg-blue-600 rounded-t-md h-[95%]"></div>
+                                    <div class="flex-1 bg-blue-300 rounded-t-md h-[70%]"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Meta -->
+                        <div class="px-1 pb-1">
+                            <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Web App</span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Data Viz</span>
+                                </div>
+                                <span>2025</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-ink group-hover:text-blue-600 transition-colors mb-1.5">
+                                Personal Finance Dashboard
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                A calm web workspace helping young professionals track multi-wallet budgets, bills, and savings goals.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: SaaS Design System -->
+                    <article onclick="openProjectModal('designsystem')" class="group cursor-pointer bg-slate-50 border border-slate-200/80 rounded-3xl p-4 sm:p-5 transition-all duration-300 hover:shadow-xl hover:shadow-slate-200/60 hover:-translate-y-1">
+                        <!-- CSS/HTML UI Mockup Thumbnail -->
+                        <div class="aspect-[16/10] w-full rounded-2xl bg-gradient-to-br from-slate-100 via-zinc-100 to-slate-200 border border-slate-200/80 p-6 flex items-center justify-center overflow-hidden relative mb-5">
+                            <div class="w-full max-w-[280px] space-y-2.5 transform group-hover:scale-105 transition-transform duration-300">
+                                <!-- Mock Buttons Row -->
+                                <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm flex items-center justify-between gap-2">
+                                    <span class="px-3 py-1.5 bg-ink text-white text-[10px] font-semibold rounded-lg">Primary</span>
+                                    <span class="px-3 py-1.5 bg-blue-600 text-white text-[10px] font-semibold rounded-lg">Action</span>
+                                    <span class="px-3 py-1.5 bg-slate-100 text-slate-700 text-[10px] font-semibold rounded-lg">Ghost</span>
+                                </div>
+                                <!-- Mock Token Swatches -->
+                                <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm flex items-center justify-between">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-5 h-5 rounded-md bg-slate-900"></span>
+                                        <span class="w-5 h-5 rounded-md bg-blue-600"></span>
+                                        <span class="w-5 h-5 rounded-md bg-emerald-500"></span>
+                                        <span class="w-5 h-5 rounded-md bg-amber-400"></span>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-slate-500">Tokens v2.4</span>
+                                </div>
+                                <!-- Mock Input -->
+                                <div class="bg-white rounded-xl px-3 py-2 border border-blue-500 ring-2 ring-blue-100 shadow-sm flex items-center justify-between">
+                                    <span class="text-[10px] text-slate-600">Input Field • Focus</span>
+                                    <span class="w-1.5 h-3.5 bg-blue-600 animate-pulse"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Meta -->
+                        <div class="px-1 pb-1">
+                            <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Design System</span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 font-medium text-slate-700">SaaS</span>
+                                </div>
+                                <span>2025</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-ink group-hover:text-blue-600 transition-colors mb-1.5">
+                                Orbit SaaS Design System
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Multi-brand Figma component library with semantic variables, accessibility specs, and React handoff docs.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Capabilities / Process Section -->
+        <section id="process" class="py-20 sm:py-24 bg-canvas border-t border-slate-200/70">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="max-w-2xl mb-12">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-blue-600 mb-2">Capabilities</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink mb-3">How I work</h2>
+                    <p class="text-slate-600 text-base">
+                        A structured, collaborative workflow that turns ambiguous product ideas into polished, shippable experiences.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Step 1 -->
+                    <div class="bg-white border border-slate-200/80 rounded-3xl p-7 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-display font-bold text-sm mb-5">01</div>
+                        <h3 class="font-display text-xl font-bold text-ink mb-2.5">Research & Discovery</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Uncovering real user needs through stakeholder interviews, journey mapping, usability audits, and competitor benchmarks.
+                        </p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="bg-white border border-slate-200/80 rounded-3xl p-7 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-display font-bold text-sm mb-5">02</div>
+                        <h3 class="font-display text-xl font-bold text-ink mb-2.5">Interface & Prototyping</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Translating flows into clean wireframes, high-fidelity UI, and interactive Figma prototypes with thoughtful micro-interactions.
+                        </p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="bg-white border border-slate-200/80 rounded-3xl p-7 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-display font-bold text-sm mb-5">03</div>
+                        <h3 class="font-display text-xl font-bold text-ink mb-2.5">Design Systems & Testing</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Building scalable component libraries with variables, validating decisions with Maze/user tests, and partnering closely with engineers.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About & Tools Section -->
+        <section id="about" class="py-20 sm:py-24 bg-white border-t border-slate-200/70">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+                    <div class="lg:col-span-5">
+                        <p class="text-xs font-semibold uppercase tracking-widest text-blue-600 mb-2">About</p>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink mb-4">
+                            Good design feels effortless.
+                        </h2>
+                        <div class="flex flex-wrap gap-2 mt-6">
+                            <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">Figma</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">FigJam</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">Maze</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">Notion</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">HTML / CSS</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">Tailwind</span>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 space-y-4 text-slate-600 leading-relaxed text-base sm:text-lg">
+                        <p>
+                            Over the past 4+ years, I've collaborated with product managers and engineers to design digital products that solve complex workflows without overwhelming the user.
+                        </p>
+                        <p>
+                            I believe clarity comes from removing noise—whether that means simplifying a five-step payment flow, crafting readable typography scales, or documenting a design system that keeps teams aligned.
+                        </p>
+                        <p class="text-sm text-slate-500 pt-2">
+                            When I'm not pushing pixels, I enjoy exploring coffee shops around Jakarta, experimenting with front-end prototypes, and reading about urban mobility.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Contact / Footer -->
+    <footer id="contact" class="bg-ink text-white py-20 sm:py-24">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="max-w-2xl mb-14">
+                <p class="text-xs font-semibold uppercase tracking-widest text-blue-400 mb-3">Get in Touch</p>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-5">
+                    Have a project in mind? Let's build something great.
+                </h2>
+                <p class="text-slate-400 text-base sm:text-lg mb-8">
+                    Currently open for freelance UI/UX projects, product audits, or full-time opportunities starting Q1 2027.
+                </p>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="copyEmail()" class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-white text-ink font-semibold text-sm rounded-full hover:bg-slate-200 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        hello@raka.tech
+                    </button>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" class="inline-flex items-center px-5 py-3.5 border border-slate-700 text-slate-200 font-medium text-sm rounded-full hover:border-slate-500 hover:text-white transition-colors">
+                        LinkedIn ↗
+                    </a>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-slate-400">
+                <div>© 2026 Raka Pratama — built with <span class="text-white font-medium">.tech</span></div>
+                <div class="flex flex-wrap items-center gap-6">
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" class="hover:text-white transition-colors">LinkedIn</a>
+                    <a href="https://dribbble.com" target="_blank" rel="noopener" class="hover:text-white transition-colors">Dribbble</a>
+                    <a href="https://behance.net" target="_blank" rel="noopener" class="hover:text-white transition-colors">Behance</a>
+                    <a href="https://github.com" target="_blank" rel="noopener" class="hover:text-white transition-colors">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Case Study Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-900/60 backdrop-blur-sm" onclick="closeModalOnBackdrop(event)">
+        <div id="modal-content" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button onclick="closeProjectModal()" aria-label="Close modal" class="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-ink hover:bg-slate-100 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <div class="flex items-center gap-2 mb-3">
+                <span id="modal-category" class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">Category</span>
+                <span id="modal-year" class="text-xs text-slate-400 font-medium">2026</span>
+            </div>
+
+            <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-ink mb-6 pr-8">Project Title</h3>
+
+            <div class="space-y-5 text-sm sm:text-base">
+                <div>
+                    <h4 class="font-display font-bold text-ink text-sm uppercase tracking-wider mb-1.5">The Problem</h4>
+                    <p id="modal-problem" class="text-slate-600 leading-relaxed"></p>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-ink text-sm uppercase tracking-wider mb-1.5">Approach</h4>
+                    <p id="modal-approach" class="text-slate-600 leading-relaxed"></p>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4">
+                    <h4 class="font-display font-bold text-emerald-900 text-sm uppercase tracking-wider mb-1">Impact</h4>
+                    <p id="modal-impact" class="text-emerald-800 leading-relaxed font-medium"></p>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-5 border-t border-slate-100 flex justify-end">
+                <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-full bg-ink text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+                    Close Summary
+                </button>
+            </div>
+        </div>
     </div>
-  </nav>
-  <!-- End Navbar -->
 
-  <!-- Jumbotron -->
-  <section class="jumbotron text-center">
-    <img src="https://firebasestorage.googleapis.com/v0/b/portfolio-15f38.appspot.com/o/MyPhoto_.jpeg?alt=media&token=b86a9969-7a2d-429a-82a1-bd42ea932850" alt="Mochammad Alfi" width="200" class="rounded-circle img-thumbnail">
-    <h1 class="display-4">Mochammad Alfi</h1>
-    <p class="lead">Undergraduate Student | UI UX Practitioner</p>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
-      <path fill="#ffffff" fill-opacity="1"
-        d="M0,192L17.1,197.3C34.3,203,69,213,103,229.3C137.1,245,171,267,206,261.3C240,256,274,224,309,224C342.9,224,377,256,411,229.3C445.7,203,480,117,514,117.3C548.6,117,583,203,617,234.7C651.4,267,686,245,720,245.3C754.3,245,789,267,823,250.7C857.1,235,891,181,926,176C960,171,994,213,1029,234.7C1062.9,256,1097,256,1131,266.7C1165.7,277,1200,299,1234,266.7C1268.6,235,1303,149,1337,106.7C1371.4,64,1406,64,1423,64L1440,64L1440,320L1422.9,320C1405.7,320,1371,320,1337,320C1302.9,320,1269,320,1234,320C1200,320,1166,320,1131,320C1097.1,320,1063,320,1029,320C994.3,320,960,320,926,320C891.4,320,857,320,823,320C788.6,320,754,320,720,320C685.7,320,651,320,617,320C582.9,320,549,320,514,320C480,320,446,320,411,320C377.1,320,343,320,309,320C274.3,320,240,320,206,320C171.4,320,137,320,103,320C68.6,320,34,320,17,320L0,320Z">
-      </path>
-    </svg>
-  </section>
-  <!-- End Jumbotron -->
-
-  <!-- About -->
-  <section id="about">
-    <div class="container">
-      <div class="row mb-3">
-        <div class="col text-center">
-          <h2>About Me</h2>
+    <!-- Copy Email Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4">
+        <div class="bg-ink text-white px-5 py-3 rounded-full shadow-xl text-sm font-medium flex items-center gap-2.5 border border-slate-700">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+            </svg>
+            Email copied to clipboard! (hello@raka.tech)
         </div>
-      </div>
-      <div class="row justify-content-center fs-5 text-center">
-        <div class="col">
-          <p>An undergraduate student who interests and worries about user's experiences
-            when using an app. Experienced with several teams and individual projects,
-            completed online courses in UI UX Design, web development, and more to learn.
-            Constantly conducting research and define the problem in determining the best
-            user experience design. I am also experienced in managing and coordinating
-            organizations.
-          </p>
-        </div>
-      </div>
     </div>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
-      <path fill="#abebc6" fill-opacity="1"
-        d="M0,128L14.1,160C28.2,192,56,256,85,277.3C112.9,299,141,277,169,256C197.6,235,226,213,254,202.7C282.4,192,311,192,339,170.7C367.1,149,395,107,424,96C451.8,85,480,107,508,122.7C536.5,139,565,149,593,144C621.2,139,649,117,678,128C705.9,139,734,181,762,192C790.6,203,819,181,847,181.3C875.3,181,904,203,932,197.3C960,192,988,160,1016,165.3C1044.7,171,1073,213,1101,229.3C1129.4,245,1158,235,1186,202.7C1214.1,171,1242,117,1271,80C1298.8,43,1327,21,1355,21.3C1383.5,21,1412,43,1426,53.3L1440,64L1440,320L1425.9,320C1411.8,320,1384,320,1355,320C1327.1,320,1299,320,1271,320C1242.4,320,1214,320,1186,320C1157.6,320,1129,320,1101,320C1072.9,320,1045,320,1016,320C988.2,320,960,320,932,320C903.5,320,875,320,847,320C818.8,320,791,320,762,320C734.1,320,706,320,678,320C649.4,320,621,320,593,320C564.7,320,536,320,508,320C480,320,452,320,424,320C395.3,320,367,320,339,320C310.6,320,282,320,254,320C225.9,320,198,320,169,320C141.2,320,113,320,85,320C56.5,320,28,320,14,320L0,320Z">
-      </path>
-    </svg>
-  </section>
-  <!-- End About -->
 
-  <!-- Projects -->
-  <section id="projects">
-    <div class="container">
-      <div class="row text-center mb-3">
-        <div class="col">
-          <h2>My Projects</h2>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-md-4 mb-4">
-          <div class="card shadow-sm">
-            <img src="https://firebasestorage.googleapis.com/v0/b/portfolio-15f38.appspot.com/o/Projects%2FImages%2FHeyCate.jpg?alt=media&token=1886a881-fdde-44c9-83fe-b5482f0b3954" class="card-img-top" alt="Redesign Finpay Money">
-            <div class="card-body">
-              <h5 class="card-title">Redesign Finpay Money</h5>
-              <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-              <a href="#" class="btn text-white" style="background-color:#58d68d">See Project</a>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4 mb-4">
-          <div class="card shadow-sm">
-            <img src="https://firebasestorage.googleapis.com/v0/b/portfolio-15f38.appspot.com/o/Projects%2FImages%2FFinpay%20Money%20-%20Redesign.jpg?alt=media&token=8b807959-ac03-4d95-a200-77dd126156ab" class="card-img-top" alt="HeyCate">
-            <div class="card-body">
-              <h5 class="card-title">HeyCate</h5>
-              <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-              <a href="portfolio/interactive portfolio/index.html" target="blank_" class="btn text-white" style="background-color:#58d68d">See Project</a>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4 mb-4">
-          <div class="card shadow-sm">
-            <img src="https://firebasestorage.googleapis.com/v0/b/portfolio-15f38.appspot.com/o/Projects%2FImages%2FStock%20Market.png?alt=media&token=ef1ccb7b-e4e8-498d-a330-9f7ca6807f1e" class="card-img-top" alt="Stock Market Visualization">
-            <div class="card-body">
-              <h5 class="card-title">Stock Market Visualization</h5>
-              <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-              <!-- <a href="javascript:void(0)" onclick="location.href=''"--> <a href="assets/stockmarket.html" target="blank_" class="btn text-white" style="background-color:#58d68d">See
-                Project</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
-      <path fill="#ffffff" fill-opacity="1"
-        d="M0,160L12,181.3C24,203,48,245,72,234.7C96,224,120,160,144,149.3C168,139,192,181,216,170.7C240,160,264,96,288,64C312,32,336,32,360,53.3C384,75,408,117,432,133.3C456,149,480,139,504,160C528,181,552,235,576,266.7C600,299,624,309,648,309.3C672,309,696,299,720,272C744,245,768,203,792,181.3C816,160,840,160,864,181.3C888,203,912,245,936,245.3C960,245,984,203,1008,202.7C1032,203,1056,245,1080,266.7C1104,288,1128,288,1152,293.3C1176,299,1200,309,1224,314.7C1248,320,1272,320,1296,272C1320,224,1344,128,1368,80C1392,32,1416,32,1428,32L1440,32L1440,320L1428,320C1416,320,1392,320,1368,320C1344,320,1320,320,1296,320C1272,320,1248,320,1224,320C1200,320,1176,320,1152,320C1128,320,1104,320,1080,320C1056,320,1032,320,1008,320C984,320,960,320,936,320C912,320,888,320,864,320C840,320,816,320,792,320C768,320,744,320,720,320C696,320,672,320,648,320C624,320,600,320,576,320C552,320,528,320,504,320C480,320,456,320,432,320C408,320,384,320,360,320C336,320,312,320,288,320C264,320,240,320,216,320C192,320,168,320,144,320C120,320,96,320,72,320C48,320,24,320,12,320L0,320Z">
-      </path>
-    </svg>
-  </section>
-  <!-- End Projects -->
+    <script>
+        // Dummy case study data
+        const projectsData = {
+            emoney: {
+                title: "E-Money Card Binding Redesign",
+                category: "Fintech • Mobile App",
+                year: "2026",
+                problem: "Users frequently abandoned the physical NFC card linking process due to unclear tap instructions and a fragmented 5-screen verification flow.",
+                approach: "Conducted quick usability tests with 12 commuters, consolidated the flow into 2 guided screens with real-time NFC visual feedback, and introduced instant error recovery tips.",
+                impact: "Reduced onboarding drop-off by 38% and cut average card-binding time from 90 seconds to under 25 seconds."
+            },
+            evcharging: {
+                title: "EV Charging Queue App",
+                category: "Mobility • UX Research",
+                year: "2026",
+                problem: "Electric vehicle drivers often arrived at fast-charging stations only to find all bays occupied with no estimated wait time or remote reservation option.",
+                approach: "Designed a live station availability map paired with a transparent digital queue system, push reminders before a bay frees up, and a clear charging progress widget.",
+                impact: "Increased repeat station bookings by 2.1x during beta testing and lowered peak-hour idle bay disputes."
+            },
+            finance: {
+                title: "Personal Finance Dashboard",
+                category: "Web App • Data Viz",
+                year: "2025",
+                problem: "Young professionals juggling multiple e-wallets and bank accounts struggled to see their true monthly cashflow without maintaining manual spreadsheets.",
+                approach: "Created a calm, high-contrast web dashboard emphasizing weekly spending velocity, automated bill reminders, and simple goal-based saving buckets.",
+                impact: "Achieved a 4.8/5 clarity score in prototype validation sessions with 20 target users."
+            },
+            designsystem: {
+                title: "Orbit SaaS Design System",
+                category: "Design System • SaaS",
+                year: "2025",
+                problem: "Three product squads were shipping inconsistent UI patterns, resulting in duplicated front-end effort and slower QA review cycles.",
+                approach: "Audited existing interfaces, defined semantic color and spacing tokens using Figma Variables, and documented 40+ accessible components aligned with React props.",
+                impact: "Accelerated UI handoff speed by 30% and unified visual consistency across 4 internal web modules."
+            }
+        };
 
-  <!-- Contact -->
-  <section id="contact" onsubmit="return validation()">
-    <div class="container">
-      <div class="row mb-3">
-        <div class="col text-center">
-          <h2>Contact Me</h2>
-        </div>
-      </div>
-      <div class="row justify-content-center">
-        <div class="col-md-6">
-          <form>
-            <div class="form-floating mb-3">
-              <input type="text" class="form-control" id="name" placeholder="Name">
-              <label for="name" class="form-label">Name</label>
-              <!-- <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div> -->
-            </div>
-            <div class="form-floating mb-3">
-              <input type="email" class="form-control" id="email" placeholder="name@example.com">
-              <label for="email">Email address</label>
-            </div>
-            <div class="form-floating mb-3">
-              <textarea class="form-control" id="message" style="height:100px"></textarea>
-              <label for="message" class="form-label">Messages</label>
-            </div>
-            <button type="submit" class="btn text-white" style="background-color:#58d68d">Send</button>
-        </div>
-        </form>
-      </div>
-    </div>
-    </div>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
-      <path fill="#58d68d" fill-opacity="1"
-        d="M0,128L16,149.3C32,171,64,213,96,240C128,267,160,277,192,277.3C224,277,256,267,288,272C320,277,352,299,384,266.7C416,235,448,149,480,144C512,139,544,213,576,245.3C608,277,640,267,672,240C704,213,736,171,768,176C800,181,832,235,864,250.7C896,267,928,245,960,208C992,171,1024,117,1056,106.7C1088,96,1120,128,1152,128C1184,128,1216,96,1248,122.7C1280,149,1312,235,1344,245.3C1376,256,1408,192,1424,160L1440,128L1440,320L1424,320C1408,320,1376,320,1344,320C1312,320,1280,320,1248,320C1216,320,1184,320,1152,320C1120,320,1088,320,1056,320C1024,320,992,320,960,320C928,320,896,320,864,320C832,320,800,320,768,320C736,320,704,320,672,320C640,320,608,320,576,320C544,320,512,320,480,320C448,320,416,320,384,320C352,320,320,320,288,320C256,320,224,320,192,320C160,320,128,320,96,320C64,320,32,320,16,320L0,320Z">
-      </path>
-    </svg>
-  </section>
-  <!-- End Contact -->
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
 
-  <!-- Footer -->
-  <footer style="background-color:#58d68d" class="text-white text-center pb-3">
-    <p>Created by <a href="https://www.instagram.com/alfirizky_/" target="blank_" class="text-white fw-bold">Mochammad Alfi</a>
-    </p>
-  </footer>
-  <!-- End Footer -->
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.bundle.min.js" integrity="sha384-b5kHyXgcpbZJO/tY9Ul7kGkf1S0CWuKcCD38l8YkeH8z8QjE0GmW1gYU5S9FOnJ0" crossorigin="anonymous"></script>
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
 
-  <!-- My CSS -->
-  <link rel="stylesheet" href="style.css">
+        // Modal functions
+        const modal = document.getElementById('project-modal');
+        const modalContent = document.getElementById('modal-content');
 
-  <!-- My JS -->
-  <script src="script.js" charset="utf-8"></script>
+        function openProjectModal(key) {
+            const data = projectsData[key];
+            if (!data) return;
 
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-category').textContent = data.category;
+            document.getElementById('modal-year').textContent = data.year;
+            document.getElementById('modal-problem').textContent = data.problem;
+            document.getElementById('modal-approach').textContent = data.approach;
+            document.getElementById('modal-impact').textContent = data.impact;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            modalContent.classList.add('modal-enter');
+            requestAnimationFrame(() => {
+                modalContent.classList.add('modal-enter-active');
+                modalContent.classList.remove('modal-enter');
+            });
+        }
+
+        function closeProjectModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            modalContent.classList.remove('modal-enter-active');
+        }
+
+        function closeModalOnBackdrop(event) {
+            if (event.target === modal) {
+                closeProjectModal();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeProjectModal();
+            }
+        });
+
+        // Copy Email to Clipboard with Toast (using execCommand for compatibility)
+        let toastTimeout;
+        function copyEmail() {
+            const email = 'hello@raka.tech';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+    </script>
 </body>
-
 </html>
